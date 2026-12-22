@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health, investigation
+from app.api.routes import health, investigation, media
 from app.core.config import get_settings
 from app.database.connection import init_db
 
@@ -41,6 +41,7 @@ app.add_middleware(
 
 app.include_router(health.router, prefix="/api/v1", tags=["Health"])
 app.include_router(investigation.router, prefix="/api/v1", tags=["Investigations"])
+app.include_router(media.router, prefix="/api/v1", tags=["Media Investigations"])
 
 
 @app.get("/")

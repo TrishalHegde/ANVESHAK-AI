@@ -182,4 +182,45 @@ export const ar: TranslationDictionary = {
     empty:
       "لم يتم استرجاع مصادر خارجية لهذا التحقيق. تُوسَم الادعاءات التي تفتقر إلى أدلة موثوقة بأنها غير محققة.",
   },
+  media: {
+    modes: {
+      text: "تحقيق نصي",
+      image: "تحقيق صورة",
+      video: "تحقيق فيديو",
+    },
+    dropImage: "اسحب الصورة وأفلتها هنا، أو انقر للاختيار",
+    dropVideo: "اسحب الفيديو وأفلته هنا، أو انقر للاختيار",
+    formatsImage: "JPG, JPEG, PNG, WEBP · بحد أقصى 15 ميجابايت",
+    formatsVideo: "MP4, MOV, WEBM · بحد أقصى 100 ميجابايت · 5 دقائق",
+    accompanyingLabel: "الرسالة أو الادعاء المرفق (اختياري)",
+    accompanyingPlaceholder:
+      "الصق وصف واتساب أو الادعاء المتداول مع هذه الصورة أو الفيديو…",
+    submitImage: "تحقق من الصورة",
+    submitVideo: "تحقق من الفيديو",
+    uploading: "جارٍ رفع الوسائط والتحقق منها…",
+    missingFileError: "يرجى اختيار ملف للتحقيق فيه.",
+    removeFile: "إزالة",
+    processingTitle: "جارٍ التحقيق في الوسائط…",
+    processingDescription:
+      "يتم تقييم البيانات الوصفية والموثوقية والمحتوى المرئي والصوتي والسياق والادعاءات الواقعية بشكل منفصل.",
+    dimensionsHeading: "التقييم النهائي متعدد الأبعاد",
+    dimensions: {
+      authenticity: "موثوقية الوسائط",
+      context: "دقة السياق",
+      claims: "دقة الادعاءات",
+      attribution: "دقة النسبة",
+      provenance: "حالة المصدر والأصل",
+    },
+    mediaInfoTitle: "معلومات الوسائط",
+    authenticityTitle: "موثوقية الوسائط والأصل",
+    contextTitle: "التحقق من السياق",
+    timelineTitle: "الجدول الزمني للفيديو",
+    ocrTitle: "النص المرئي المستخرج (OCR)",
+    transcriptTitle: "تفريغ الكلام الصوتي",
+    crossModalTitle: "إشارات الاتساق بين الوسائط",
+    noEarlierMatches: "لم يتم إثبات أي ظهور سابق مطابق.",
+    limitationsHeading: "القيود المعروفة",
+    notAssessedNote:
+      "تُرجع أجهزة الكشف المتخصصة غير المتوفرة الحالة NOT_ASSESSED بدلاً من اختلاق درجات.",
+  },
 };

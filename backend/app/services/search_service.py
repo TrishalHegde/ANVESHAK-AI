@@ -103,11 +103,16 @@ class SearchService:
         )
         return response.get("results", []) or []
 
-    def search_queries(self, queries: List[str]) -> tuple[List[Dict[str, Any]], List[str]]:
-        """Execute multiple search queries, deduplicate by URL, rank by source priority.
+    def search_queries(
+        self,
+        queries: List[str],
+        role_id: str = "general",
+    ) -> tuple[List[Dict[str, Any]], List[str]]:
+        """Execute multiple search queries, deduplicate by URL, rank by role & source priority.
 
         Returns (ranked_results, warnings).
         """
+        from app.services.source_registry import rank_sources_for_role
         warnings: List[str] = []
         if not self.settings.tavily_configured:
             warnings.append("TAVILY_API_KEY is not configured; external web search was skipped.")
@@ -150,8 +155,8 @@ class SearchService:
                     }
                 )
 
-        # Sort by authority rank first, then search relevance score descending
-        results.sort(key=lambda r: (r["priority_rank"], -r["score"]))
+        # Sort deterministically by role-specific domain priority, then base authority & score
+        results = rank_sources_for_role(results, role_id)  # type: ignore[arg-type]
         return results, warnings
 
 

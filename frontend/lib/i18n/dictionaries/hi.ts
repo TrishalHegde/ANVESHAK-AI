@@ -184,4 +184,45 @@ export const hi: TranslationDictionary = {
     empty:
       "इस जाँच के लिए कोई बाहरी स्रोत प्राप्त नहीं हुआ। बिना विश्वसनीय साक्ष्य वाले दावों को असत्यापित चिह्नित किया जाता है।",
   },
+  media: {
+    modes: {
+      text: "टेक्स्ट जाँच",
+      image: "छवि जाँच",
+      video: "वीडियो जाँच",
+    },
+    dropImage: "छवि यहाँ खींचें और छोड़ें, या चुनने के लिए क्लिक करें",
+    dropVideo: "वीडियो यहाँ खींचें और छोड़ें, या चुनने के लिए क्लिक करें",
+    formatsImage: "JPG, JPEG, PNG, WEBP · अधिकतम 15 MB",
+    formatsVideo: "MP4, MOV, WEBM · अधिकतम 100 MB · अधिकतम 5 मिनट",
+    accompanyingLabel: "साथ में भेजा गया संदेश या दावा (वैकल्पिक)",
+    accompanyingPlaceholder:
+      "इस छवि या वीडियो के साथ साझा किया गया WhatsApp संदेश या दावा पेस्ट करें…",
+    submitImage: "छवि की जाँच करें",
+    submitVideo: "वीडियो की जाँच करें",
+    uploading: "मीडिया अपलोड और सत्यापित हो रहा है…",
+    missingFileError: "कृपया जाँच के लिए एक फ़ाइल चुनें।",
+    removeFile: "हटाएँ",
+    processingTitle: "मीडिया की जाँच चल रही है…",
+    processingDescription:
+      "मीडिया मेटाडेटा, प्रामाणिकता, दृश्य/ऑडियो सामग्री, संदर्भ और तथ्यात्मक दावों का अलग-अलग मूल्यांकन हो रहा है।",
+    dimensionsHeading: "अंतिम बहुआयामी आकलन",
+    dimensions: {
+      authenticity: "मीडिया प्रामाणिकता",
+      context: "संदर्भ सटीकता",
+      claims: "दावा सटीकता",
+      attribution: "उद्धरण सटीकता",
+      provenance: "उद्गम स्थिति",
+    },
+    mediaInfoTitle: "मीडिया जानकारी",
+    authenticityTitle: "मीडिया प्रामाणिकता और उद्गम",
+    contextTitle: "संदर्भ सत्यापन",
+    timelineTitle: "वीडियो टाइमलाइन",
+    ocrTitle: "निकाला गया दृश्य पाठ (OCR)",
+    transcriptTitle: "वाणी प्रतिलेख",
+    crossModalTitle: "क्रॉस-मॉडल संगति संकेत",
+    noEarlierMatches: "कोई पूर्व मिलान स्रोत स्थापित नहीं हुआ।",
+    limitationsHeading: "ज्ञात सीमाएँ",
+    notAssessedNote:
+      "विशेष डिटेक्टर अनुपलब्ध होने पर काल्पनिक स्कोर के बजाय NOT_ASSESSED दिखाया जाता है।",
+  },
 };

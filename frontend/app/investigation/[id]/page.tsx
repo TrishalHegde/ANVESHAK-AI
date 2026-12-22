@@ -14,8 +14,10 @@ import { ClaimAnalysis } from "@/components/claim-analysis";
 import { EmotionAnalysis } from "@/components/emotion-analysis";
 import { PhraseAnalysis } from "@/components/phrase-analysis";
 import { CitationList } from "@/components/citation-list";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { formatLabel } from "@/lib/utils";
 
 export default function InvestigationPage() {
   const { t } = useI18n();
@@ -126,6 +128,26 @@ export default function InvestigationPage() {
             subject={report.interpretation?.subject}
             messageType={report.interpretation?.message_type}
           />
+
+          {report.domain_analysis && (
+            <Card className="border-primary/20">
+              <CardHeader className="pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <CardTitle className="text-base">
+                    {formatLabel(report.role || "general")} · {formatLabel(report.category || "")}
+                  </CardTitle>
+                  {report.risk_classification && (
+                    <Badge variant="warning">{formatLabel(report.risk_classification)}</Badge>
+                  )}
+                </div>
+              </CardHeader>
+              <CardContent className="text-xs space-y-2">
+                <pre className="overflow-x-auto rounded-lg bg-slate-50 p-3 border border-border/70 text-[11px] leading-relaxed" dir="ltr">
+                  {JSON.stringify(report.domain_analysis, null, 2)}
+                </pre>
+              </CardContent>
+            </Card>
+          )}
 
           <Card>
             <CardHeader className="pb-3">

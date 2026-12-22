@@ -9,6 +9,11 @@ class InvestigationState(TypedDict, total=False):
     investigation_id: str
     original_message: str
     report_language: str
+    role: str
+    category: str
+    report_schema_version: str
+    domain_analysis: Optional[Dict[str, Any]]
+    risk_classification: Optional[str]
 
     # Stage 1: Message Interpreter
     detected_language: str

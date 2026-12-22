@@ -164,3 +164,52 @@ This document logs every significant technical, architectural, and product decis
   - Applied RTL-safe Tailwind logical properties (`ps-`, `pe-`, `start-`, `end-`, `text-start`, `rtl:rotate-180`) and `dir="auto"` on preserved original message text, quotations, and citations.
   - Expanded backend `SupportedReportLanguage` and `LANGUAGE_NAMES` to recognize all 37 ISO codes **without modifying the LangGraph workflow**.
   - Documented full coverage and model caveats in `MULTILINGUAL_IMPLEMENTATION_REPORT.md`.
+
+---
+
+## 9. Multimodal Media Investigation Engine Decisions
+
+### D-017: Honest 5-dimension media investigation engine with optional-tool resilience
+- **Context:** Extended ANVESHAK AI with image & video investigation capabilities covering authenticity, context accuracy, claim accuracy, attribution, and provenance.
+- **Decision:**
+  - Keep existing text investigation workflow and endpoints completely unchanged.
+  - Add dedicated `media_investigations` table and `/api/v1/media/investigations` endpoints with magic-byte validation, randomized temp storage, per-IP upload rate limiting, and guaranteed cleanup.
+  - Reuse existing research, evidence evaluation, verdict, and citation modules via `backend/app/graph/media_workflow.py`.
+  - Compute real SHA-256 and Pillow 64-bit dHash natively with no extra compiled dependencies.
+  - Never fabricate deepfake scores, reverse-image matches, transcripts, or vision observations. Unavailable optional tools (`ffmpeg`, `c2pa-python`, `FORENSIC_API_KEY`, `GROQ_VISION_MODEL`, `REVERSE_SEARCH_API_KEY`, incompatible `paddleocr`) transparently return `NOT_ASSESSED` or `unavailable`.
+  - Added mandatory Crying Video acceptance test fixture in `backend/tests/test_crying_video_fixture.py`.
+
+---
+
+## 10. Role-Aware Investigation Engine Decisions
+
+### D-018: Shared LangGraph foundation with centralized 6-role registry & domain analyzers
+- **Context:** Extended ANVESHAK AI so role selection changes backend validation, source priority ranking, specialized analysis, risk classification, and report structure — without duplicating the pipeline 6 times.
+- **Decision:**
+  - Created `backend/app/core/roles.py` as the single source of truth for all 6 roles (`general`, `banking`, `ca`, `healthcare`, `journalism`, `government`) and their category sets.
+  - Added `backend/app/services/source_registry.py` for deterministic role-aware search source ranking.
+  - Added `backend/app/agents/domain_analyzers.py` dispatching **only** the relevant analyzer per role (Banking phishing/masking, CA GSTIN/arithmetic, Healthcare safety signals, Journalism quote tracking, Government circular/unofficial URL checks).
+  - Maintained 100% backward compatibility when `role` is omitted (defaults to `general`).
+  - Added `GET /api/v1/roles` and validated all role/category/input combinations server-side with HTTP `400`.
+  - Kept report language completely independent of role.
+
+---
+
+## 11. Functional Video Processing & Provenance Enablement
+
+### D-019: Bundled FFmpeg (`imageio-ffmpeg`), `c2pa-python`, and Groq Whisper integration
+- **Context:** System `ffmpeg`/`ffprobe` were absent on Windows `PATH`, causing uploaded videos to skip duration/resolution probing, frame extraction, and audio transcription.
+- **Decision:**
+  - Updated `backend/app/services/video_processor.py` to prefer system `ffmpeg`/`ffprobe` when available and automatically fall back to the bundled `imageio-ffmpeg` binary with stderr probe parsing.
+  - Verified `c2pa-python` (0.39.2) and `opencv-python-headless` (5.1.0.95) in `backend/.venv`.
+  - Mapped `c2pa-python` `ManifestNotFound` errors cleanly to `ABSENT` (instead of `UNAVAILABLE`).
+  - Verified `whisper-large-v3-turbo` transcription works live against the user's Groq API key, feeding the full spoken transcript into the claim extraction & Tavily evidence pipeline.
+  - Added real container/encoder metadata inspection in `forensic_service.py` while keeping specialized neural deepfake detection honestly reported as `NOT_ASSESSED` when `FORENSIC_API_KEY` is unconfigured.
+
+### D-020: Sightengine `genai,deepfake` detector integration
+- **Context:** The user provided a Sightengine API secret (`SIGHTENGINE_API_SECRET`).
+- **Decision:**
+  - Implemented the real Sightengine adapter in `backend/app/services/forensic_service.py` supporting both image (`check.json`) and video (`video/check-sync.json`) endpoints with `models=genai,deepfake`.
+  - Saved `SIGHTENGINE_API_SECRET` in git-ignored `backend/.env` with `SIGHTENGINE_API_USER` ready to be filled in.
+  - Because Sightengine requires **both** `api_user` and `api_secret`, missing `SIGHTENGINE_API_USER` returns an honest `NOT_ASSESSED` message instead of failing silently.
+  - Scores >= `0.65` return `SYNTHETIC_MEDIA_SUSPECTED` / `MANIPULATION_DETECTED`; lower scores return `INCONCLUSIVE` (never automatically claiming `AUTHENTICITY_SUPPORTED`).

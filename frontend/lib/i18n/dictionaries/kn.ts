@@ -184,4 +184,45 @@ export const kn: TranslationDictionary = {
     empty:
       "ಈ ತನಿಖೆಗೆ ಯಾವುದೇ ಬಾಹ್ಯ ಮೂಲಗಳು ಲಭ್ಯವಾಗಲಿಲ್ಲ. ಪುರಾವೆಯಿಲ್ಲದ ದಾವೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ.",
   },
+  media: {
+    modes: {
+      text: "ಪಠ್ಯ ತನಿಖೆ",
+      image: "ಚಿತ್ರ ತನಿಖೆ",
+      video: "ವೀಡಿಯೊ ತನಿಖೆ",
+    },
+    dropImage: "ಚಿತ್ರವನ್ನು ಇಲ್ಲಿ ಎಳೆದು ಬಿಡಿ, ಅಥವಾ ಆಯ್ಕೆಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+    dropVideo: "ವೀಡಿಯೊವನ್ನು ಇಲ್ಲಿ ಎಳೆದು ಬಿಡಿ, ಅಥವಾ ಆಯ್ಕೆಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+    formatsImage: "JPG, JPEG, PNG, WEBP · ಗರಿಷ್ಠ 15 MB",
+    formatsVideo: "MP4, MOV, WEBM · ಗರಿಷ್ಠ 100 MB · ಗರಿಷ್ಠ 5 ನಿಮಿಷ",
+    accompanyingLabel: "ಜೊತೆಗಿರುವ ಸಂದೇಶ ಅಥವಾ ದಾವೆ (ಐಚ್ಛಿಕ)",
+    accompanyingPlaceholder:
+      "ಈ ಚಿತ್ರ ಅಥವಾ ವೀಡಿಯೊ ಜೊತೆಗೆ ಹಂಚಿಕೊಂಡ WhatsApp ಸಂದೇಶ ಅಥವಾ ದಾವೆಯನ್ನು ಅಂಟಿಸಿ…",
+    submitImage: "ಚಿತ್ರವನ್ನು ತನಿಖೆ ಮಾಡಿ",
+    submitVideo: "ವೀಡಿಯೊವನ್ನು ತನಿಖೆ ಮಾಡಿ",
+    uploading: "ಮೀಡಿಯಾ ಅಪ್‌ಲೋಡ್ ಮತ್ತು ಪರಿಶೀಲನೆ ಆಗುತ್ತಿದೆ…",
+    missingFileError: "ದಯವಿಟ್ಟು ತನಿಖೆಗಾಗಿ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.",
+    removeFile: "ತೆಗೆದುಹಾಕಿ",
+    processingTitle: "ಮೀಡಿಯಾ ತನಿಖೆ ನಡೆಯುತ್ತಿದೆ…",
+    processingDescription:
+      "ಮೀಡಿಯಾ ಮೆಟಾಡೇಟಾ, ಮೂಲ, ದೃಶ್ಯ/ಆಡಿಯೊ ವಿಷಯ, ಸಂದರ್ಭ ಮತ್ತು ವಾಸ್ತವಿಕ ದಾವೆಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.",
+    dimensionsHeading: "ಅಂತಿಮ ಬಹುಆಯಾಮದ ಮೌಲ್ಯಮಾಪನ",
+    dimensions: {
+      authenticity: "ಮೀಡಿಯಾ ನೈಜತೆ",
+      context: "ಸಂದರ್ಭ ನಿಖರತೆ",
+      claims: "ದಾವೆ ನಿಖರತೆ",
+      attribution: "ಉಲ್ಲೇಖ ನಿಖರತೆ",
+      provenance: "ಮೂಲ ಸ್ಥಿತಿ",
+    },
+    mediaInfoTitle: "ಮೀಡಿಯಾ ಮಾಹಿತಿ",
+    authenticityTitle: "ಮೀಡಿಯಾ ನೈಜತೆ ಮತ್ತು ಮೂಲ",
+    contextTitle: "ಸಂದರ್ಭ ಪರಿಶೀಲನೆ",
+    timelineTitle: "ವೀಡಿಯೊ ಟೈಮ್‌ಲೈನ್",
+    ocrTitle: "ಹೊರತೆಗೆದ ದೃಶ್ಯ ಪಠ್ಯ (OCR)",
+    transcriptTitle: "ಮಾತಿನ ಪ್ರತಿಲಿಪಿ",
+    crossModalTitle: "ಕ್ರಾಸ್-ಮೋಡಲ್ ಸ್ಥಿರತೆ ಸಂಕೇತಗಳು",
+    noEarlierMatches: "ಯಾವುದೇ ಹಿಂದಿನ ಹೊಂದಾಣಿಕೆ ಮೂಲಗಳು ಪತ್ತೆಯಾಗಲಿಲ್ಲ.",
+    limitationsHeading: "ತಿಳಿದಿರುವ ಮಿತಿಗಳು",
+    notAssessedNote:
+      "ವಿಶೇಷ ಡಿಟೆಕ್ಟರ್ ಲಭ್ಯವಿಲ್ಲದಿದ್ದಾಗ ನಕಲಿ ಸ್ಕೋರ್ ಬದಲಿಗೆ NOT_ASSESSED ತೋರಿಸಲಾಗುತ್ತದೆ.",
+  },
 };

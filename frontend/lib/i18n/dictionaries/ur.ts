@@ -183,4 +183,45 @@ export const ur: TranslationDictionary = {
     empty:
       "اس تحقیق کے لیے کوئی بیرونی ذرائع دستیاب نہیں ہوئے۔ شواہد کے بغیر دعووں کو غیر تصدیق شدہ قرار دیا گیا ہے۔",
   },
+  media: {
+    modes: {
+      text: "تحریری تحقیق",
+      image: "تصویری تحقیق",
+      video: "ویڈیو تحقیق",
+    },
+    dropImage: "تصویر یہاں ڈریگ اینڈ ڈراپ کریں یا منتخب کرنے کے لیے کلک کریں",
+    dropVideo: "ویڈیو یہاں ڈریگ اینڈ ڈراپ کریں یا منتخب کرنے کے لیے کلک کریں",
+    formatsImage: "JPG, JPEG, PNG, WEBP · زیادہ سے زیادہ 15 MB",
+    formatsVideo: "MP4, MOV, WEBM · زیادہ سے زیادہ 100 MB · 5 منٹ",
+    accompanyingLabel: "منسلک پیغام یا دعویٰ (اختیاری)",
+    accompanyingPlaceholder:
+      "اس تصویر یا ویڈیو کے ساتھ گردش کرنے والا واٹس ایپ پیغام یا دعویٰ پیسٹ کریں…",
+    submitImage: "تصویر کی تحقیق کریں",
+    submitVideo: "ویڈیو کی تحقیق کریں",
+    uploading: "میڈیا اپ لوڈ اور تصدیق ہو رہی ہے…",
+    missingFileError: "براہ کرم تحقیق کے لیے فائل منتخب کریں۔",
+    removeFile: "ہٹائیں",
+    processingTitle: "میڈیا کی تحقیق جاری ہے…",
+    processingDescription:
+      "میٹا ڈیٹا، اصلیت، بصری/آڈیو مواد، سیاق و سباق اور حقائق پر مبنی دعووں کا الگ الگ جائزہ لیا جا رہا ہے۔",
+    dimensionsHeading: "حتمی کثیر جہتی جائزہ",
+    dimensions: {
+      authenticity: "میڈیا کی اصلیت",
+      context: "سیاق و سباق کی درستگی",
+      claims: "دعووں کی درستگی",
+      attribution: "نسبت کی درستگی",
+      provenance: "ماخذ کی حیثیت",
+    },
+    mediaInfoTitle: "میڈیا کی معلومات",
+    authenticityTitle: "میڈیا کی اصلیت اور ماخذ",
+    contextTitle: "سیاق و سباق کی تصدیق",
+    timelineTitle: "ویڈیو ٹائم لائن",
+    ocrTitle: "نکالا گیا بصری متن (OCR)",
+    transcriptTitle: "تقریر کی تحریر",
+    crossModalTitle: "کراس ماڈل مطابقت کے اشارے",
+    noEarlierMatches: "کوئی سابقہ مطابق ظہور ثابت نہیں ہوا۔",
+    limitationsHeading: "معلوم حدود",
+    notAssessedNote:
+      "خصوصی ڈیٹیکٹر دستیاب نہ ہونے پر فرضی اسکور کے بجائے NOT_ASSESSED دکھایا جاتا ہے۔",
+  },
 };

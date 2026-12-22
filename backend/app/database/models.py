@@ -32,6 +32,13 @@ class Investigation(Base):
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="processing")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
+    # Role-aware investigation metadata
+    role: Mapped[str] = mapped_column(String(32), nullable=False, default="general")
+    category: Mapped[str] = mapped_column(String(64), nullable=False, default="suspicious_message")
+    report_schema_version: Mapped[str] = mapped_column(String(16), nullable=False, default="1.0")
+    risk_classification: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    domain_analysis: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+
     # Traceability & report metadata
     recommendation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     interpretation: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
@@ -115,3 +122,38 @@ class LinguisticAnalysis(Base):
     investigation: Mapped["Investigation"] = relationship(
         "Investigation", back_populates="linguistic_analysis"
     )
+
+
+class MediaInvestigation(Base):
+    """Table 5: Multimodal media investigations (image & video)."""
+
+    __tablename__ = "media_investigations"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_new_uuid)
+    media_type: Mapped[str] = mapped_column(String(16), nullable=False)  # image | video
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="processing")
+    current_stage: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    report_language: Mapped[str] = mapped_column(String(16), nullable=False, default="en")
+    detected_language: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
+    accompanying_message: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+    # Structured JSON payloads for clean separation of dimensions
+    media_info: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    ocr_result: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    visual_observation: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    transcript: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    cross_modal_signals: Mapped[Optional[list[dict[str, Any]]]] = mapped_column(JSON, nullable=True)
+    authenticity_report: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    context_report: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    statements_data: Mapped[Optional[list[dict[str, Any]]]] = mapped_column(JSON, nullable=True)
+    timeline_data: Mapped[Optional[list[dict[str, Any]]]] = mapped_column(JSON, nullable=True)
+    evidence_data: Mapped[Optional[list[dict[str, Any]]]] = mapped_column(JSON, nullable=True)
+    final_assessment: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
+
+    summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    recommendation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    model_name: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
+    prompt_version: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+

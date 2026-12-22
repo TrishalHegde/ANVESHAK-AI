@@ -2,13 +2,86 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowRight, Loader2, Sparkles } from "lucide-react";
+import { AlertCircle, ArrowRight, Briefcase, Loader2, Sparkles } from "lucide-react";
 import { createInvestigation } from "@/lib/api";
 import type { ReportLanguage } from "@/lib/types";
 import { useI18n } from "@/components/i18n-provider";
 import { LanguageSelector } from "@/components/language-selector";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatLabel } from "@/lib/utils";
+
+const ROLE_CATEGORIES: Record<string, string[]> = {
+  general: [
+    "suspicious_message",
+    "viral_news",
+    "social_media_claim",
+    "image_context",
+    "video_context",
+    "government_announcement",
+    "online_scam",
+    "investment_fraud",
+  ],
+  banking: [
+    "phishing_message",
+    "fake_bank_communication",
+    "fake_rbi_circular",
+    "fake_kyc_notice",
+    "payment_screenshot",
+    "suspicious_transaction_instruction",
+    "investment_scam",
+    "financial_document",
+    "bank_impersonation",
+  ],
+  ca: [
+    "gst_notice",
+    "gst_invoice",
+    "income_tax_notice",
+    "tax_circular",
+    "financial_statement",
+    "bank_statement",
+    "suspicious_invoice",
+    "accounting_claim",
+  ],
+  healthcare: [
+    "medical_claim",
+    "drug_claim",
+    "vaccine_claim",
+    "disease_claim",
+    "medical_advisory",
+    "clinical_research",
+    "medical_document",
+    "treatment_claim",
+  ],
+  journalism: [
+    "news_verification",
+    "quote_verification",
+    "image_context",
+    "video_context",
+    "deepfake_investigation",
+    "source_verification",
+    "headline_verification",
+    "media_provenance",
+  ],
+  government: [
+    "government_circular",
+    "welfare_scheme",
+    "recruitment_notice",
+    "examination_notification",
+    "public_advisory",
+    "official_impersonation",
+    "government_document",
+  ],
+};
+
+const ROLE_LABELS: { id: string; label: string }[] = [
+  { id: "general", label: "General Public" },
+  { id: "banking", label: "Banking & Financial" },
+  { id: "ca", label: "CA & Accounting" },
+  { id: "healthcare", label: "Healthcare" },
+  { id: "journalism", label: "Journalism & Media" },
+  { id: "government", label: "Government Services" },
+];
 
 const MAX_LENGTH = 5000;
 
@@ -16,10 +89,18 @@ export function MessageInput() {
   const router = useRouter();
   const { t } = useI18n();
   const [message, setMessage] = useState("");
-  // Report language is independent of UI language (defaults to English).
+  const [role, setRole] = useState("general");
+  const [category, setCategory] = useState(ROLE_CATEGORIES.general[0]);
+  // Report language is independent of UI language and role.
   const [reportLanguage, setReportLanguage] = useState<ReportLanguage>("en");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleRoleChange = (nextRole: string) => {
+    setRole(nextRole);
+    const cats = ROLE_CATEGORIES[nextRole] || ROLE_CATEGORIES.general;
+    setCategory(cats[0]);
+  };
 
   const samples: { key: "en" | "kn" | "hi"; label: string; lang: ReportLanguage; text: string }[] = [
     {
@@ -52,7 +133,7 @@ export function MessageInput() {
     setError(null);
     setIsSubmitting(true);
     try {
-      const res = await createInvestigation(trimmed, reportLanguage);
+      const res = await createInvestigation(trimmed, reportLanguage, role, category);
       router.push(`/investigation/${res.investigation_id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : t.input.submitError);
@@ -60,10 +141,59 @@ export function MessageInput() {
     }
   };
 
+  const activeCategories = ROLE_CATEGORIES[role] || ROLE_CATEGORIES.general;
+
   return (
     <Card className="border-slate-200/90 shadow-md">
       <CardContent className="p-5 sm:p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1">
+              <label
+                htmlFor="investigation-role"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
+              >
+                <Briefcase className="h-3.5 w-3.5" />
+                Role
+              </label>
+              <select
+                id="investigation-role"
+                value={role}
+                disabled={isSubmitting}
+                onChange={(e) => handleRoleChange(e.target.value)}
+                className="h-10 w-full rounded-lg border border-input bg-white px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
+                {ROLE_LABELS.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label
+                htmlFor="investigation-category"
+                className="block text-xs font-medium text-muted-foreground"
+              >
+                Category
+              </label>
+              <select
+                id="investigation-category"
+                value={category}
+                disabled={isSubmitting}
+                onChange={(e) => setCategory(e.target.value)}
+                className="h-10 w-full rounded-lg border border-input bg-white px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
+                {activeCategories.map((c) => (
+                  <option key={c} value={c}>
+                    {formatLabel(c)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
           <div className="space-y-2">
             <label
               htmlFor="whatsapp-message"

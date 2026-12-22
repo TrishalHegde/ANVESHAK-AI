@@ -193,4 +193,45 @@ export const en: TranslationDictionary = {
     empty:
       "No external sources were retrieved for this investigation. Claims without reliable external evidence are marked UNVERIFIED.",
   },
+  media: {
+    modes: {
+      text: "Text Investigation",
+      image: "Image Investigation",
+      video: "Video Investigation",
+    },
+    dropImage: "Drag & drop an image here, or click to select",
+    dropVideo: "Drag & drop a video here, or click to select",
+    formatsImage: "JPG, JPEG, PNG, WEBP · Max 15 MB (signature validated)",
+    formatsVideo: "MP4, MOV, WEBM · Max 100 MB · Max 5 min (signature validated)",
+    accompanyingLabel: "Accompanying message or claim (optional)",
+    accompanyingPlaceholder:
+      "Paste the WhatsApp caption, description, or claim circulated with this image or video…",
+    submitImage: "Investigate Image",
+    submitVideo: "Investigate Video",
+    uploading: "Uploading & validating media…",
+    missingFileError: "Please select a file to investigate.",
+    removeFile: "Remove",
+    processingTitle: "Investigating media…",
+    processingDescription:
+      "Evaluating media metadata, provenance, visual/audio content, context accuracy, and factual claims separately.",
+    dimensionsHeading: "Final Multidimensional Assessment",
+    dimensions: {
+      authenticity: "Media Authenticity",
+      context: "Context Accuracy",
+      claims: "Claim Accuracy",
+      attribution: "Attribution Accuracy",
+      provenance: "Provenance Status",
+    },
+    mediaInfoTitle: "Media Information",
+    authenticityTitle: "Media Authenticity & Provenance",
+    contextTitle: "Context Verification",
+    timelineTitle: "Video Timeline",
+    ocrTitle: "Extracted Visible Text (OCR)",
+    transcriptTitle: "Speech Transcript",
+    crossModalTitle: "Cross-Modal Consistency Signals",
+    noEarlierMatches: "No earlier matching appearances were established.",
+    limitationsHeading: "Known Limitations",
+    notAssessedNote:
+      "Unavailable specialized detectors return NOT_ASSESSED rather than fabricated scores.",
+  },
 };

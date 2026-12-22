@@ -43,13 +43,17 @@ def _execute_investigation_task(
     investigation_id: str,
     original_message: str,
     report_language: str,
+    role: str = "general",
+    category: str = "suspicious_message",
 ) -> None:
-    """Background task executing the LangGraph workflow and persisting results."""
+    """Background task executing the role-aware LangGraph workflow and persisting results."""
     try:
         result = run_investigation_workflow(
             investigation_id=investigation_id,
             original_message=original_message,
             report_language=report_language,
+            role=role,
+            category=category,
             stage_callback=lambda stage: _update_stage(investigation_id, stage),
         )
     except Exception as exc:
@@ -79,6 +83,9 @@ def _execute_investigation_task(
         inv.interpretation = result.get("interpretation")
         inv.model_name = result.get("model_name")
         inv.prompt_version = result.get("prompt_version")
+        inv.domain_analysis = result.get("domain_analysis")
+        inv.risk_classification = result.get("risk_classification")
+        inv.report_schema_version = result.get("report_schema_version", "1.0")
         inv.status = "completed"
         inv.current_stage = "completed"
 
@@ -136,6 +143,14 @@ def _execute_investigation_task(
         db.close()
 
 
+@router.get("/roles")
+def get_roles():
+    """Return the centralized backend role & category registry."""
+    from app.core.roles import list_roles_payload
+
+    return {"roles": list_roles_payload()}
+
+
 @router.post(
     "/investigations",
     response_model=InvestigationCreateResponse,
@@ -146,6 +161,8 @@ def create_investigation(
     background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    from app.core.roles import validate_role_and_category
+
     settings = get_settings()
     if len(payload.message) > settings.max_message_length:
         raise HTTPException(
@@ -153,9 +170,22 @@ def create_investigation(
             detail=f"Message exceeds maximum allowed length of {settings.max_message_length} characters.",
         )
 
+    try:
+        role_cfg, resolved_category = validate_role_and_category(
+            payload.role, payload.category, input_type="text"
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(exc),
+        ) from exc
+
     investigation = Investigation(
         original_message=payload.message,
         report_language=payload.report_language,
+        role=role_cfg.id,
+        category=resolved_category,
+        report_schema_version=role_cfg.report_schema_version,
         status="processing",
         current_stage="queued",
         model_name=settings.groq_model,
@@ -170,6 +200,8 @@ def create_investigation(
         investigation.id,
         investigation.original_message,
         investigation.report_language,
+        investigation.role,
+        investigation.category,
     )
 
     return InvestigationCreateResponse(
@@ -241,6 +273,11 @@ def get_investigation(investigation_id: str, db: Session = Depends(get_db)):
         investigation_id=inv.id,
         status=inv.status,
         current_stage=inv.current_stage,
+        role=inv.role or "general",
+        category=inv.category or "suspicious_message",
+        report_schema_version=inv.report_schema_version or "1.0",
+        risk_classification=inv.risk_classification,
+        domain_analysis=inv.domain_analysis,
         original_message=inv.original_message,
         verdict=inv.overall_verdict,
         summary=inv.summary,

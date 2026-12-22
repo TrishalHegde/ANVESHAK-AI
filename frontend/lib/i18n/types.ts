@@ -135,4 +135,42 @@ export interface TranslationDictionary {
     description: string;
     empty: string;
   };
+  media: {
+    modes: {
+      text: string;
+      image: string;
+      video: string;
+    };
+    dropImage: string;
+    dropVideo: string;
+    formatsImage: string;
+    formatsVideo: string;
+    accompanyingLabel: string;
+    accompanyingPlaceholder: string;
+    submitImage: string;
+    submitVideo: string;
+    uploading: string;
+    missingFileError: string;
+    removeFile: string;
+    processingTitle: string;
+    processingDescription: string;
+    dimensionsHeading: string;
+    dimensions: {
+      authenticity: string;
+      context: string;
+      claims: string;
+      attribution: string;
+      provenance: string;
+    };
+    mediaInfoTitle: string;
+    authenticityTitle: string;
+    contextTitle: string;
+    timelineTitle: string;
+    ocrTitle: string;
+    transcriptTitle: string;
+    crossModalTitle: string;
+    noEarlierMatches: string;
+    limitationsHeading: string;
+    notAssessedNote: string;
+  };
 }

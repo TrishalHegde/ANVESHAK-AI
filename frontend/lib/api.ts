@@ -1,6 +1,9 @@
 import type {
   InvestigationCreateResponse,
   InvestigationReportResponse,
+  MediaInvestigationCreateResponse,
+  MediaInvestigationReportResponse,
+  MediaType,
   ReportLanguage,
 } from "./types";
 
@@ -9,7 +12,9 @@ const API_BASE =
 
 export async function createInvestigation(
   message: string,
-  reportLanguage: ReportLanguage
+  reportLanguage: ReportLanguage,
+  role?: string,
+  category?: string
 ): Promise<InvestigationCreateResponse> {
   const response = await fetch(`${API_BASE}/api/v1/investigations`, {
     method: "POST",
@@ -17,6 +22,8 @@ export async function createInvestigation(
     body: JSON.stringify({
       message,
       report_language: reportLanguage,
+      role: role || "general",
+      category: category || undefined,
     }),
   });
 
@@ -71,4 +78,57 @@ export async function checkBackendHealth(): Promise<{
   } catch {
     return null;
   }
+}
+
+export async function createMediaInvestigation(params: {
+  file: File;
+  expectedMediaType: MediaType;
+  accompanyingMessage: string;
+  reportLanguage: ReportLanguage;
+}): Promise<MediaInvestigationCreateResponse> {
+  const formData = new FormData();
+  formData.append("file", params.file);
+  formData.append("expected_media_type", params.expectedMediaType);
+  formData.append("accompanying_message", params.accompanyingMessage);
+  formData.append("report_language", params.reportLanguage);
+
+  const response = await fetch(`${API_BASE}/api/v1/media/investigations`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    let detail = "Failed to upload media for investigation.";
+    try {
+      const data = await response.json();
+      if (data?.detail) detail = String(data.detail);
+    } catch {
+      // ignore
+    }
+    throw new Error(detail);
+  }
+
+  return response.json();
+}
+
+export async function getMediaInvestigation(
+  id: string
+): Promise<MediaInvestigationReportResponse> {
+  const response = await fetch(
+    `${API_BASE}/api/v1/media/investigations/${encodeURIComponent(id)}`,
+    { method: "GET", cache: "no-store" }
+  );
+
+  if (!response.ok) {
+    let detail = "Could not load media investigation report.";
+    try {
+      const data = await response.json();
+      if (data?.detail) detail = String(data.detail);
+    } catch {
+      // ignore
+    }
+    throw new Error(detail);
+  }
+
+  return response.json();
 }

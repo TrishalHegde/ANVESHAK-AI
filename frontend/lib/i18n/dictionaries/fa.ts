@@ -182,4 +182,45 @@ export const fa: TranslationDictionary = {
     empty:
       "هیچ منبع خارجی برای این بررسی بازیابی نشد. ادعاهای بدون شواهد معتبر، تأییدنشده علامت‌گذاری می‌شوند.",
   },
+  media: {
+    modes: {
+      text: "بررسی متن",
+      image: "بررسی تصویر",
+      video: "بررسی ویدیو",
+    },
+    dropImage: "تصویر را اینجا بکشید و رها کنید یا برای انتخاب کلیک کنید",
+    dropVideo: "ویدیو را اینجا بکشید و رها کنید یا برای انتخاب کلیک کنید",
+    formatsImage: "JPG, JPEG, PNG, WEBP · حداکثر 15 مگابایت",
+    formatsVideo: "MP4, MOV, WEBM · حداکثر 100 مگابایت · 5 دقیقه",
+    accompanyingLabel: "پیام یا ادعای همراه (اختیاری)",
+    accompanyingPlaceholder:
+      "توضیح یا ادعای واتساپ همراه با این تصویر یا ویدیو را اینجا قرار دهید…",
+    submitImage: "بررسی تصویر",
+    submitVideo: "بررسی ویدیو",
+    uploading: "در حال بارگذاری و اعتبارسنجی رسانه…",
+    missingFileError: "لطفاً یک فایل برای بررسی انتخاب کنید.",
+    removeFile: "حذف",
+    processingTitle: "در حال بررسی رسانه…",
+    processingDescription:
+      "فراداده، اصالت رسانه، محتوای بصری/صوتی، زمینه و ادعاهای واقعی به‌صورت جداگانه ارزیابی می‌شوند.",
+    dimensionsHeading: "ارزیابی نهایی چندبعدی",
+    dimensions: {
+      authenticity: "اصالت رسانه",
+      context: "دقت زمینه",
+      claims: "دقت ادعاها",
+      attribution: "دقت انتساب",
+      provenance: "وضعیت منشأ",
+    },
+    mediaInfoTitle: "اطلاعات رسانه",
+    authenticityTitle: "اصالت و منشأ رسانه",
+    contextTitle: "راستی‌آزمایی زمینه",
+    timelineTitle: "خط زمانی ویدیو",
+    ocrTitle: "متن استخراج‌شده از تصویر (OCR)",
+    transcriptTitle: "رونویسی گفتار",
+    crossModalTitle: "نشانه‌های سازگاری چندوجهی",
+    noEarlierMatches: "هیچ انتشار پیشین مطابقی اثبات نشد.",
+    limitationsHeading: "محدودیت‌های شناخته‌شده",
+    notAssessedNote:
+      "در صورت نبود ابزار تشخیص تخصصی، به‌جای امتیاز ساختگی مقدار NOT_ASSESSED نمایش داده می‌شود.",
+  },
 };

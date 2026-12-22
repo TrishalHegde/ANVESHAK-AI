@@ -39,6 +39,32 @@ class Settings(BaseSettings):
     max_llm_retries: int = 3
     max_search_retries: int = 2
 
+    # Multimodal Media Engine Configuration
+    media_storage_dir: str = "./tmp_media"
+    media_retention_hours: int = 24
+    max_image_bytes: int = 15_000_000  # 15 MB
+    max_video_bytes: int = 100_000_000  # 100 MB
+    max_video_duration_seconds: int = 300  # 5 minutes
+    video_frame_interval_seconds: int = 5
+    max_video_frames: int = 12
+    media_processing_timeout_seconds: int = 90
+    media_upload_rate_limit_per_minute: int = 10
+
+    # Configurable Multimodal Model Integrations
+    groq_vision_model: str = ""
+    groq_whisper_model: str = "whisper-large-v3-turbo"
+    ocr_provider: str = "paddleocr"
+    reverse_search_api_key: str = ""
+    forensic_api_key: str = ""
+    sightengine_api_user: str = ""
+    sightengine_api_secret: str = ""
+
+    @property
+    def sightengine_configured(self) -> bool:
+        secret = (self.sightengine_api_secret or self.forensic_api_key).strip()
+        user = self.sightengine_api_user.strip()
+        return bool(user and secret)
+
     @property
     def cors_origins(self) -> List[str]:
         origins = [o.strip() for o in self.allowed_origins.split(",") if o.strip()]

@@ -18,6 +18,8 @@ SupportedReportLanguage = Literal[
 class InvestigationCreateRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=5000)
     report_language: SupportedReportLanguage = "en"
+    role: Optional[str] = None
+    category: Optional[str] = None
 
     @field_validator("message")
     @classmethod

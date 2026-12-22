@@ -80,12 +80,20 @@ def run_investigation_workflow(
     investigation_id: str,
     original_message: str,
     report_language: str,
+    role: str = "general",
+    category: Optional[str] = None,
     stage_callback: Optional[Callable[[str], None]] = None,
 ) -> InvestigationState:
+    from app.core.roles import validate_role_and_category
+
+    role_cfg, resolved_category = validate_role_and_category(role, category, input_type="text")
     initial_state: InvestigationState = {
         "investigation_id": investigation_id,
         "original_message": original_message,
         "report_language": report_language,
+        "role": role_cfg.id,
+        "category": resolved_category,
+        "report_schema_version": role_cfg.report_schema_version,
         "stage_callback": stage_callback,
     }
     return investigation_graph.invoke(initial_state)

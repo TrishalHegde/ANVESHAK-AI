@@ -36,6 +36,11 @@ class InvestigationReportResponse(BaseModel):
     investigation_id: str
     status: str
     current_stage: Optional[str] = None
+    role: str = "general"
+    category: str = "suspicious_message"
+    report_schema_version: str = "1.0"
+    risk_classification: Optional[str] = None
+    domain_analysis: Optional[Dict[str, Any]] = None
     original_message: str
     verdict: Optional[str] = None
     summary: Optional[str] = None

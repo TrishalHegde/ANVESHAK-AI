@@ -123,7 +123,9 @@ def attribution_researcher_node(state: InvestigationState) -> Dict[str, Any]:
             detected_language=detected_lang,
             attributed_entity=stmt.get("attributed_entity"),
         )
-        results, warnings = search_service.search_queries(queries)
+        results, warnings = search_service.search_queries(
+            queries, role_id=state.get("role", "general")
+        )
         search_map[stmt_id] = results
         warning_map[stmt_id] = warnings
 
@@ -151,7 +153,9 @@ def claim_researcher_node(state: InvestigationState) -> Dict[str, Any]:
             statement_type=stmt.get("type", "FACTUAL_CLAIM"),
             detected_language=detected_lang,
         )
-        results, warnings = search_service.search_queries(queries)
+        results, warnings = search_service.search_queries(
+            queries, role_id=state.get("role", "general")
+        )
         search_map[stmt_id] = results
         warning_map[stmt_id] = warnings
 
@@ -306,7 +310,27 @@ def verdict_generator_node(state: InvestigationState) -> Dict[str, Any]:
     _notify_stage(state, "generating_verdict")
     evaluated = state.get("evaluated_statements") or []
     overall = compute_overall_verdict(evaluated)
-    return {"overall_verdict": overall}
+
+    # Dispatch ONLY the specialized analyzer relevant to the selected role
+    from app.agents.domain_analyzers import run_domain_analysis
+    from app.core.roles import resolve_role
+
+    role_cfg = resolve_role(state.get("role", "general"))
+    category = state.get("category") or role_cfg.default_category
+    domain_result = run_domain_analysis(
+        role_id=role_cfg.id,
+        category=category,
+        message=state["original_message"],
+        overall_verdict=overall,
+    )
+    risk = domain_result.get("risk_classification") if domain_result else None
+
+    return {
+        "overall_verdict": overall,
+        "domain_analysis": domain_result,
+        "risk_classification": risk,
+        "report_schema_version": role_cfg.report_schema_version,
+    }
 
 
 def report_generator_node(state: InvestigationState) -> Dict[str, Any]:
